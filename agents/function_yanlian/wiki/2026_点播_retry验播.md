@@ -23,6 +23,7 @@
 | **case102** 超时 | 小公主 ep11 | `7665998197127800` | 同左 | 同左 |
 | **case103** 业务 retry | 小城良方 ep12 | `4965907954534400` | **`st=801`** | 正常 + **仅 480p** |
 | **case103** 业务 retry | 小公主 ep12 | `7288980248718400` | **`st=801`**（与主站同一类错误） | 正常 + **仅 480p** |
+| case101–103 端不支持 retry | 上表 ep10–12 六集 | 同上 | 任意 Host，**无 `sr=1`** → **`A00000` + `st=450`** | 同上 |
 
 说明：Wiki §4 **case103** 只验「业务错误码 retry」一条能力；演练统一用 **st=801**（在默认 `retry_code` 内，且可走 mus→stable 降级链路）。**case104** 见 [`2026_点播_case104_会员熔断.md`](2026_点播_case104_会员熔断.md)；**case105** 见 [`2026_点播_case105_707降级.md`](2026_点播_case105_707降级.md)；**case106** 见 [`2026_点播_case106_自动播放预加载.md`](2026_点播_case106_自动播放预加载.md)。
 
@@ -30,7 +31,8 @@
 
 - 正式：`Host: cache.video.iqiyi.com`
 - Retry：`Host: retry-cache.video.iqiyi.com`（或 Gitv 对应 retry 域）
-- 首请求：`sr=1`，收到带 `nr`/`rd` 的 JSON 后，二请求原 query + `nr` + `rd` 并改 Host
+- 首请求须带 **`sr=1`**（端声明支持 retry）；**不带 `sr=1`** 打 ep10–12 验播 tvid 应得 **`st=450`**，不会进 HTTP 500 / sleep / 801 mock
+- 业务 JSON retry：收到带 `nr`/`rd` 后，二请求原 query + `nr` + `rd` 并改 Host
 - HTTP 500 场景：首请求可能直接 500，端侧 / 5xx 路径与业务 JSON retry 并存，以 Wiki 用例为准
 
 ## 本地 OpenResty
