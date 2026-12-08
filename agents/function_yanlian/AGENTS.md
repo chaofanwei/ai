@@ -29,6 +29,13 @@ dash-stable 的代码位于：~/java/workspace/dashstable-workspace/dash-stable 
 
 ## 点播dash
 
-dash的代码位于 ~/lua/projects/luna-rule-2/luna-rule  ,2025年的演练时做了个演练的分支见 `5539_251224_support_retry` ，可以参考这个基于最新的master分支建个验证分支，并结合今年的验证wiki实现对应功能，相关dash的代码修改请直接修改这个目录下面的即可。验播分支 **`5994_2026_testbroadcast`**；retry 见 [`wiki/2026_点播_retry验播.md`](wiki/2026_点播_retry验播.md)；case104 会员熔断见 [`wiki/2026_点播_case104_会员熔断.md`](wiki/2026_点播_case104_会员熔断.md)；case105 707 降级见 [`wiki/2026_点播_case105_707降级.md`](wiki/2026_点播_case105_707降级.md)；case106 自动播/预加载见 [`wiki/2026_点播_case106_自动播放预加载.md`](wiki/2026_点播_case106_自动播放预加载.md)。
+dash的代码位于 ~/lua/projects/luna-rule-2/luna-rule  ,2025年的演练时做了个演练的分支见 `5539_251224_support_retry` ，可以参考这个基于最新的master分支建个验证分支，并结合今年的验证wiki实现对应功能，相关dash的代码修改请直接修改这个目录下面的即可。验播分支 **`5994_2026_testbroadcast`**。
+
+**点播验播已收口**：[`wiki/2026_点播验播收口.md`](wiki/2026_点播验播收口.md)（case100–106）。分 case：[`2026_点播_retry验播.md`](wiki/2026_点播_retry验播.md)、[`2026_点播_case104_会员熔断.md`](wiki/2026_点播_case104_会员熔断.md)、[`2026_点播_case105_707降级.md`](wiki/2026_点播_case105_707降级.md)、[`2026_点播_case106_自动播放预加载.md`](wiki/2026_点播_case106_自动播放预加载.md)。
+
+**下一步直播**：[`wiki/2026_直播验播准备.md`](wiki/2026_直播验播准备.md)、实现说明 [`wiki/2026_直播_retry验播.md`](wiki/2026_直播_retry验播.md)（case200/211–213、live-luna **p918**、演练机 **111.31.104.143**）。
 
 
+## 直播live
+
+live的代码位于 /home/fan/lua/projects/live-luna/live-luna-rule  ,2025年的演练时做了个演练的分支见 `5538_251224_retry_support`，可以参考这个基于最新的master分支建个验证分支，并结合今年的验证wiki实现对应功能，相关live的代码修改请直接修改这个目录下面的即可。验播分支 **`5994_2026_testbroadcast`**。
