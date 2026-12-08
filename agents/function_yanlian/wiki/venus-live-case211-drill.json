@@ -8,22 +8,25 @@
     "src": "02022001010000000000",
     "sample_lp": "5556302015178223"
   },
-  "replay_note": "Venus 模板换 lp 后按 rule-data /live 的 src_v{qd_v}.latest 重算 vf",
+  "replay_note": "Venus 模板换 lp 后按 rule-data 重算 vf；同步 5xx.lua（request_uri 取 lp）、stream_filter 末尾 retry 过滤",
   "results": {
     "formal_live.video.iqiyi.com_sr1": {
-      "expect": "HTTP 500（5xx.lua should_keep_raw_http500）",
-      "note": "2026-12-08 初验曾为 200+st=1500，已修 5xx.lua"
+      "http": 500,
+      "pass": true
     },
     "retry-live.video.iqiyi.com_sr1": {
-      "expect": "A00000，bid 均 < 500（720p 以下）",
-      "note": "RETRY_RESOLUTION_FILTER 改为 bid@gte=500"
+      "http": 200,
+      "code": "A00000",
+      "bids": [300],
+      "stream_count": 4,
+      "pass": true
     },
     "formal_no_sr": {
-      "expect": "A00406 + st=450",
       "code": "A00406",
       "st": 450,
       "pass": true
     }
   },
+  "overall": "PASS",
   "verified_at": "2026-12-08"
 }
