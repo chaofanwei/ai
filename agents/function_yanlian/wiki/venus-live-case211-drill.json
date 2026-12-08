@@ -1,17 +1,24 @@
 {
   "case": "211",
+  "wiki_program": "2026年VRS验播",
   "drill_host": "10.32.231.174",
-  "case211_lp": "2460744008784123",
+  "case211_lp": "1320866339318923",
+  "lua_md5": {
+    "broadcast_verify.lua": "1606a5ab718937d1179d6f0bcdb85094",
+    "5xx.lua": "e5c0e83334b05817eaea969dc400dafc",
+    "stream_filter.lua": "12aa7df6e5232efcd95fe22a49055eed"
+  },
   "venus": {
     "kind": "live-access",
     "host_domain": "live.video.iqiyi.com",
     "src": "02022001010000000000",
-    "sample_lp": "5556302015178223"
+    "template_lp": "3329489621962023"
   },
-  "replay_note": "Venus 模板换 lp 后按 rule-data 重算 vf；同步 5xx.lua（request_uri 取 lp）、stream_filter 末尾 retry 过滤",
+  "replay_note": "Venus mobile 模板换 lp + tm≈now+120s + rule-data 重算 vf；请求带 qa_from=QATEST；正式域 HTTP500 依赖 5xx.lua 从 request_uri 取 lp",
   "results": {
     "formal_live.video.iqiyi.com_sr1": {
       "http": 500,
+      "elapsed_sec": 0.15,
       "pass": true
     },
     "retry-live.video.iqiyi.com_sr1": {
@@ -19,11 +26,14 @@
       "code": "A00000",
       "bids": [300],
       "stream_count": 4,
+      "elapsed_sec": 0.16,
       "pass": true
     },
     "formal_no_sr": {
+      "http": 200,
       "code": "A00406",
       "st": 450,
+      "elapsed_sec": 0.12,
       "pass": true
     }
   },

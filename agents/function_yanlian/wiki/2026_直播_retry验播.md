@@ -42,6 +42,42 @@
 
 ---
 
+## 演练机（当前）
+
+| 项 | 值 |
+|----|-----|
+| IP | **`10.32.231.174`**（Wiki 示例 **111.31.104.143** 可并存） |
+| Lua | **`/opt/soft/nginx/conf/lua/p918/util/broadcast_verify.lua`** |
+| 部署 | 跳板 **`ssh -p 443 root@10.63.5.53`** → **`ssh root@10.32.231.174`**；`base64` 写文件后 **`nginx -t` + reload** |
+| 对齐提交 | **`live-luna-rule`** **`184710b1f`**（Feishu lp）；验播机 **`broadcast_verify` md5** **`1606a5ab718937d1179d6f0bcdb85094`** |
+
+---
+
+## Venus 回放（case211–213）
+
+1. **拉模板**：`python3 ~/ai/brain/skills/venus-log-query/scripts/fetch-recent-logs.py -k live-access`，`src=02022001010000000000`、`code=A00000` 的 `GET /live?…` 行。
+2. **只换 `lp`** 为上表对应 id；**`tm`** 用 **`now+120s`（秒）**（勿设过远未来，否则 **`A00020` Time expired**）。
+3. **重算 `vf`**：`MD5(strip_vf(sign_uri) + key)`，`strip_vf` 去掉 `vf`/`_debug`/`_luadebug`/`k_hot_data`（同点播 case106 脚本）。
+4. **key**：`~/ai/agents/lua-live/nginx-dev/play-nginx/html/rule-data.json` → **`src_key.src_key_online['/live']['02022001010000000000_v1'].latest`**（例 **`o1cmec973m7qqw5cg93u5k1gsuw1i7uk`**）。
+5. **curl 演练机**：`--resolve live.video.iqiyi.com:80:10.32.231.174`；retry 场景 URL 用 **`retry-live.video.iqiyi.com`** 且 **`--resolve`** 同名（勿仅用 Host 改域）。
+6. 建议 query 带 **`qa_from=QATEST`**。演练机直连 **`real_live_lp`** 对新 lp 可能 **`A00004`**，仍以带签名的 **`/live` retry** 为准。
+
+**case200**：`before_request` 在签名校验前短路，**可不重算 vf**；`lp=2460744008784123` → **`A00789`**（无 `data`）。
+
+---
+
+## 验收记录（`10.32.231.174`，2026-12-08）
+
+| Case | 记录文件 | 结果 |
+|------|----------|------|
+| **200** | [`venus-live-case200-drill.json`](venus-live-case200-drill.json) | **PASS** |
+| **211** | [`venus-live-case211-drill.json`](venus-live-case211-drill.json) | **PASS**（正式 **HTTP 500** / retry **bid 300** / 无 sr **A00406**） |
+| **212** | [`venus-live-case212-drill.json`](venus-live-case212-drill.json) | **PASS**（正式 **curl -m 20 exit 28** / retry 出流 / 无 sr 门控） |
+| **213** | [`venus-live-case213-drill.json`](venus-live-case213-drill.json) | **PASS**（正式 **A00003+st=800** / retry 出流） |
+
+---
+
 ## 修订
 
 - 初版：从 5538 抽离 `broadcast_verify`；case213 正式域 **A00003 + st=800**。
+- **2026-12-08**：lp 对齐飞书；**case200–213** 演练机复验 **PASS**；见上表 JSON。

@@ -1,0 +1,41 @@
+{
+  "case": "212",
+  "wiki_program": "海外直播后门需求",
+  "drill_host": "10.32.231.174",
+  "case212_lp": "2396570741086123",
+  "broadcast_verify_md5": "1606a5ab718937d1179d6f0bcdb85094",
+  "venus_replay": "src=020220 mobile 模板换 lp + tm≈now+120s + 重算 vf + qa_from=QATEST",
+  "results": {
+    "formal_live.video.iqiyi.com_sr1_sleep": {
+      "expect": "ngx.sleep(180)，curl -m 20 无正常 200 体",
+      "curl_max_sec": 20,
+      "elapsed_sec": 20,
+      "curl_exit": 28,
+      "pass": true
+    },
+    "retry-live.video.iqiyi.com_sr1": {
+      "expect": "A00000 + 720p 以下",
+      "http": 200,
+      "code": "A00000",
+      "bids": [300],
+      "stream_count": 4,
+      "elapsed_sec": 0.2,
+      "pass": true
+    },
+    "formal_no_sr": {
+      "code": "A00406",
+      "st": 450,
+      "pass": true
+    },
+    "control_case211_formal_http500": {
+      "lp": "1320866339318923",
+      "http": 500,
+      "pass": true
+    }
+  },
+  "notes": {
+    "real_live_lp_direct": "演练机直连 real_live_lp 可能 A00004；完整 /live retry 链路可 A00000（与 case211 类似）"
+  },
+  "overall": "PASS",
+  "verified_at": "2026-12-08"
+}

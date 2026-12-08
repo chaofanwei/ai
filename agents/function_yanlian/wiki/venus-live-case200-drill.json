@@ -1,23 +1,52 @@
 {
   "case": "200",
   "expect": { "code": "A00789" },
+  "wiki_program": "长期livenet6免费中台节目",
   "drill_host": "10.32.231.174",
   "request_host": "live.video.iqiyi.com",
+  "broadcast_verify_md5": "1606a5ab718937d1179d6f0bcdb85094",
   "venus": {
     "kind": "live-access",
     "table": "log_nginx_livenewone_access",
     "project": 305,
-    "sample_lp": "3329489621962023",
     "host_domain": "live.video.iqiyi.com",
-    "src": "02163881010000000000",
-    "timestamp_ms": 1796719316000
+    "src": "02163881010000000000"
   },
-  "case200_lp": "4377118218905123",
-  "replay_path": "/live?lp=4377118218905123&src=02163881010000000000&uid=4283781460647104&prioVers=1&rateVers=PUMA_2&k_ft1=550028445184&dcdv=5&ccsn=c47beb52fb3faae2f68b61e1175d84ed&dcv=4&k_ft4=908162245066753&k_ft6=0&k_uid=b6942a63db9666b138d2456532009758110d&v=0&su=0&applang=&dr=-1&np=1015&dfp=15436999108eef4982a179bbc3d01119789564add4f08842a26de70973b62b3112&hdcp=0&k_ft5=19327352897&ut=58&k_ver=3.11.5&ve=bf67d731e9d72e608de1ba1e86209ba4&pck=cbWhl8wD6X05lEDbm3WGXNn7YV1uGqZgNLDPCcGg17Cz4YLlsRYdbJueyhOwSm2X5Pasb6&cid=afbe8fd3d73448c9&agenttype=&play_v=3.11.5&platform=02163881010000000000&bop=version%3D11.0%26dfp%3D15436999108eef4982a179bbc3d01119789564add4f08842a26de70973b62b3112&messageId=pumaplayer_adfad399bff4fba128ba112de687244a&ori=puma&pv=6.0.1100&s4b=36060&s5b=36060&qs4b=92&qs5b=92&k_ft2=1736441856&sr=1&pext=&k_err_retries=0&tm=1796719315&qd_v=1&vf=605c4aa89807b8466e1f4c9a19d15105",
-  "result": {
-    "http_status": 200,
-    "code": "A00789",
-    "pass": true,
-    "verified_at": "2026-12-08"
-  }
+  "case200_lp": "2460744008784123",
+  "results": {
+    "formal_venus_like_template": {
+      "http": 200,
+      "code": "A00789",
+      "has_data": false,
+      "elapsed_sec": 0.73,
+      "pass": true
+    },
+    "formal_minimal_src_020220": {
+      "http": 200,
+      "code": "A00789",
+      "has_data": false,
+      "elapsed_sec": 0.24,
+      "pass": true
+    },
+    "retry_host_minimal": {
+      "host": "retry-live.video.iqiyi.com",
+      "http": 200,
+      "code": "A00789",
+      "pass": true
+    },
+    "control_case211_lp": {
+      "lp": "1320866339318923",
+      "code": "A00406",
+      "note": "非环境探测片，无 sr=1",
+      "pass": true
+    },
+    "control_legacy_lp": {
+      "lp": "4377118218905123",
+      "code": "A00001",
+      "note": "旧节目0 lp 不再返回 A00789",
+      "pass": true
+    }
+  },
+  "overall": "PASS",
+  "verified_at": "2026-12-08"
 }
